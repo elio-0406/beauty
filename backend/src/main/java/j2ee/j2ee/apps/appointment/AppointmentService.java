@@ -255,6 +255,8 @@ public class AppointmentService {
             return Optional.empty();
         }
 
+        System.out.println("APPOINTMENT: " + appointment.toString());
+
         AppointmentEntity appointmentEntity = new AppointmentEntity();
 
         appointmentEntity.setAppointment_date(appointment.getAppointment_date());

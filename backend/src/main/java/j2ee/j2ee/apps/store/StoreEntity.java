@@ -17,23 +17,14 @@ public class StoreEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-
     private String name;
-
     private String description;
-
     private String address;
-
     private String phone;
-
     private LocalDateTime created_at;
-
     private LocalDateTime updated_at;
-
     private LocalTime open_time;
-
     private LocalTime close_time;
-
     private String status;
 
     @Lob
@@ -45,7 +36,8 @@ public class StoreEntity {
     private String imageBase64;
 
     public String getImageBase64() {
-        if (image != null) return "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(image);
+        if (image != null)
+            return "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(image);
         return null;
     }
 

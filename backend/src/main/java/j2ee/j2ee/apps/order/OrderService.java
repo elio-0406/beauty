@@ -6,7 +6,6 @@ import java.util.Optional;
 import j2ee.j2ee.apps.cart.CartEntity;
 import j2ee.j2ee.apps.cart.CartRepository;
 import j2ee.j2ee.apps.product.ProductEntity;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -17,9 +16,6 @@ import org.springframework.stereotype.Service;
 import j2ee.j2ee.apps.product.ProductRepository;
 import j2ee.j2ee.apps.store.StoreRepository;
 import j2ee.j2ee.apps.user.UserRepository;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
@@ -53,6 +49,10 @@ public class OrderService {
 
     public Optional<OrderEntity> getByOrderId(long orderId) {
         return this.orderRepository.findById(orderId);
+    }
+
+    public List<OrderEntity> getAllByUser(long userId) {
+        return this.orderRepository.findAllByUser(userId);
     }
 
     // all time
@@ -101,7 +101,8 @@ public class OrderService {
         int week = Integer.parseInt(parts[1]);
 
         WeekFields weekFields = WeekFields.of(Locale.getDefault());
-        LocalDate startOfWeek = LocalDate.ofYearDay(year, 1).with(weekFields.weekOfYear(), week).with(weekFields.dayOfWeek(), 1);
+        LocalDate startOfWeek = LocalDate.ofYearDay(year, 1).with(weekFields.weekOfYear(), week)
+                .with(weekFields.dayOfWeek(), 1);
         LocalDateTime startDateTime = startOfWeek.atStartOfDay();
         LocalDateTime endDateTime = startOfWeek.plusDays(6).atTime(23, 59, 59);
 
@@ -137,7 +138,8 @@ public class OrderService {
 
     @Transactional
     public OrderEntity createOrder(CreateOrderRequest request) {
-        var user = userRepository.findById(request.getUserId()).orElseThrow(() -> new RuntimeException("User not found"));
+        var user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
         OrderEntity order = new OrderEntity();
         order.setStatus("Pending");
@@ -174,13 +176,15 @@ public class OrderService {
         order.setItems(items);
 
         Optional<CartEntity> optionalCart = cartRepository.findByUserId(user.getId());
-        if (!optionalCart.isEmpty()) cartRepository.delete(optionalCart.get());
+        if (!optionalCart.isEmpty())
+            cartRepository.delete(optionalCart.get());
 
         return createdOrder;
     }
 
     public OrderEntity updateOrderStatus(Long orderId, String newStatus) {
-        OrderEntity order = orderRepository.findById(orderId).orElseThrow(() -> new RuntimeException("Order not found"));
+        OrderEntity order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
 
         order.setStatus(newStatus);
         return orderRepository.save(order);

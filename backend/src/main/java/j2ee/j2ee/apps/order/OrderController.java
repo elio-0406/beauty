@@ -19,7 +19,8 @@ public class OrderController {
 
     // Get orders pagination by user id
     @GetMapping("/users/{user_id}")
-    public ResponseEntity<Object> getAllByUserId(@PathVariable("user_id") long userId, @RequestParam("page") int page, @RequestParam("size") int size) {
+    public ResponseEntity<Object> getAllByUserId(@PathVariable("user_id") long userId, @RequestParam("page") int page,
+            @RequestParam("size") int size) {
         try {
             Page<OrderEntity> pageOrders = this.orderService.getAllByUserId(userId, page, size);
             if (pageOrders.isEmpty()) {
@@ -52,7 +53,8 @@ public class OrderController {
     }
 
     @GetMapping("/filter_orders")
-    public Map<String, Long> getOrderStats(@RequestParam("filter") String filter, @RequestParam(value = "specificFilter", required = false) String specificFilter) {
+    public Map<String, Long> getOrderStats(@RequestParam("filter") String filter,
+            @RequestParam(value = "specificFilter", required = false) String specificFilter) {
         return orderService.getOrderStatistics(filter, specificFilter);
     }
 
@@ -62,11 +64,12 @@ public class OrderController {
         return ResponseEntity.ok(orders);
     }
 
-//    @GetMapping("/store/{storeId}")
-//    public ResponseEntity<List<OrderEntity>> getAllOrdersByStore(@PathVariable("storeId") Long storeId) {
-//        List<OrderEntity> orders = orderService.getAllOrdersOfStore(storeId);
-//        return ResponseEntity.ok(orders);
-//    }
+    // @GetMapping("/store/{storeId}")
+    // public ResponseEntity<List<OrderEntity>>
+    // getAllOrdersByStore(@PathVariable("storeId") Long storeId) {
+    // List<OrderEntity> orders = orderService.getAllOrdersOfStore(storeId);
+    // return ResponseEntity.ok(orders);
+    // }
 
     @PostMapping
     public ResponseEntity<OrderEntity> createOrder(@RequestBody CreateOrderRequest request) {
@@ -86,6 +89,17 @@ public class OrderController {
             return ResponseEntity.ok(updatedOrder);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/user/{user_id}")
+    public ResponseEntity<Object> getAllByUser(@PathVariable("user_id") long userId) {
+        try {
+            List<OrderEntity> orders = this.orderService.getAllByUser(userId);
+            return ResponseEntity.ok().body(orders);
+        } catch (Exception e) {
+            System.out.println("Internal Server Errors:" + e.getMessage());
+            return ResponseEntity.internalServerError().build();
         }
     }
 }

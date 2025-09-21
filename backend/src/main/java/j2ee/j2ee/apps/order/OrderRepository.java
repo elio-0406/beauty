@@ -29,4 +29,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Long> {
     // Yearly count
     @Query("SELECT COUNT(o) FROM orders o WHERE YEAR(o.created_at) = :year")
     long countByYear(int year);
+
+    @Query("SELECT o FROM orders o WHERE o.user.id = :userId")
+    List<OrderEntity> findAllByUser(Long userId);
 }

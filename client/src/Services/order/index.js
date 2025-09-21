@@ -38,6 +38,14 @@ class OrderService {
 			}
 		);
 	};
+
+	getOrdersByUser = async (userId) => {
+		return await apiInstance.get(`${baseURL}/orders/user/${userId}`, {
+			headers: {
+				"Content-Type": "application/json",
+			},
+		});
+	};
 }
 
 export default new OrderService();

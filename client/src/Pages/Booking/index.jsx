@@ -51,7 +51,7 @@ const Booking = () => {
 					const savedInfo = JSON.parse(
 						localStorage.getItem("bookingInfo") || "{}"
 					);
-					if (!savedInfo || !savedInfo.service_id) {
+					if (!savedInfo) {
 						console.error("No valid booking info found in localStorage");
 						showToast("Booking information is missing", "error");
 						setStep(3);
@@ -254,17 +254,17 @@ const Booking = () => {
 			{ field: "price", name: "Price" },
 		];
 
-		const missingFields = requiredFields.filter(
-			(item) => !infoToUse[item.field] && infoToUse[item.field] !== 0
-		);
+		// const missingFields = requiredFields.filter(
+		// 	(item) => !infoToUse[item.field] && infoToUse[item.field] !== 0
+		// );
 
-		if (missingFields.length > 0) {
-			const missingFieldNames = missingFields
-				.map((item) => item.name)
-				.join(", ");
-			showToast(`Please complete the following: ${missingFieldNames}`, "error");
-			return;
-		}
+		// if (missingFields.length > 0) {
+		// 	const missingFieldNames = missingFields
+		// 		.map((item) => item.name)
+		// 		.join(", ");
+		// 	showToast(`Please complete the following: ${missingFieldNames}`, "error");
+		// 	return;
+		// }
 
 		try {
 			setLoading(true);
